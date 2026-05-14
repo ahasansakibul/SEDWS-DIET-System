@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEDWS Diet Plan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fff; font-family: system-ui, sans-serif; color: #1a1a1a; }
+    #app { padding: 16px; max-width: 700px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 20px; cursor: pointer;
+      font-size: 13px; font-weight: 500; border: 1px solid #e0e0e0;
+      background: #f5f5f5; color: #666; transition: all 0.15s;
+    }
+    .tab-btn.active { border: none; background: #3C3489; color: #EEEDFE; }
+    .badge {
+      background: var(--bg); color: var(--color);
+      font-size: 10px; font-weight: 600; padding: 2px 8px;
+      border-radius: 10px; display: inline-block;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #999; margin-bottom: 10px;
+    }
+    .info-box {
+      padding: 10px 14px; font-size: 13px; line-height: 1.7;
+      border-radius: 0 8px 8px 0; margin-bottom: 16px;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; padding: 8px 12px; color: #999; font-weight: 500; font-size: 11px; }
+    td { padding: 8px 12px; }
+    tr { border-top: 0.5px solid #f0f0f0; }
+    thead tr { border-top: none; background: #f9f9f9; }
+    .table-wrap { background: #fff; border: 1px solid #eee; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: #f9f9f9; border-radius: 8px; padding: 10px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 600; }
+    .stat-label { font-size: 11px; color: #888; margin-top: 3px; }
+    .card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+    .card-icon-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .letter-box { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">What are good carbs</button>
+    <button class="tab-btn" onclick="switchTab(1)">Good carb sources</button>
+    <button class="tab-btn" onclick="switchTab(2)">Protein in Bangladesh</button>
+    <button class="tab-btn" onclick="switchTab(3)">Oils & Performance</button>
+    <button class="tab-btn" onclick="switchTab(4)">Fruits & Vegetables</button>
+  </div>
+
+  <!-- TAB 0: What are good carbs -->
+  <div class="tab-content active" id="tab-0">
+    <div class="info-box" style="background:#EEEDFE;border-left:3px solid #7F77DD;color:#534AB7;">
+      Carbohydrates are your primary training fuel. The difference between good and bad carbs is how fast they break down into sugar — called the glycaemic index (GI). Low GI = slow steady fuel. High GI = fast spike and crash.
+    </div>
+
+    <div class="section-label">Good vs Bad carbs</div>
+    <div class="grid-2">
+      <div style="background:#E1F5EE;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:600;color:#085041;margin-bottom:8px;">Good carbs — low GI</div>
+        <div style="font-size:12px;color:#0F6E56;padding:3px 0;border-bottom:0.5px solid #9FE1CB;">✓ Break down slowly</div>
+        <div style="font-size:12px;color:#0F6E56;padding:3px 0;border-bottom:0.5px solid #9FE1CB;">✓ Steady energy all day</div>
+        <div style="font-size:12px;color:#0F6E56;padding:3px 0;border-bottom:0.5px solid #9FE1CB;">✓ Keep you full longer</div>
+        <div style="font-size:12px;color:#0F6E56;padding:3px 0;border-bottom:0.5px solid #9FE1CB;">✓ Contain fibre + vitamins</div>
+        <div style="font-size:12px;color:#0F6E56;padding:3px 0;border-bottom:0.5px solid #9FE1CB;">✓ Fuel long training sessions</div>
+        <div style="font-size:12px;color:#0F6E56;padding:3px 0;">✓ Support gut health</div>
+      </div>
+      <div style="background:#FAECE7;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:600;color:#712B13;margin-bottom:8px;">Bad carbs — high GI</div>
+        <div style="font-size:12px;color:#993C1D;padding:3px 0;border-bottom:0.5px solid #F5C4B3;">✗ Break down instantly</div>
+        <div style="font-size:12px;color:#993C1D;padding:3px 0;border-bottom:0.5px solid #F5C4B3;">✗ Blood sugar spike then crash</div>
+        <div style="font-size:12px;color:#993C1D;padding:3px 0;border-bottom:0.5px solid #F5C4B3;">✗ Hungry again very fast</div>
+        <div style="font-size:12px;color:#993C1D;padding:3px 0;border-bottom:0.5px solid #F5C4B3;">✗ Zero nutritional value</div>
+        <div style="font-size:12px;color:#993C1D;padding:3px 0;border-bottom:0.5px solid #F5C4B3;">✗ Promote fat storage</div>
+        <div style="font-size:12px;color:#993C1D;padding:3px 0;">✗ Create cravings</div>
+      </div>
+    </div>
+
+    <div class="section-label">Glycaemic index of common foods</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Food</th><th style="width:60px;">GI</th><th style="width:90px;">Rating</th><th>GI bar</th></tr></thead>
+        <tbody id="gi-table"></tbody>
+      </table>
+    </div>
+
+    <div class="section-label" style="margin-top:18px;">What makes a carb good — 3 factors</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon-row">
+          <div class="letter-box" style="background:#E1F5EE;color:#085041;">F</div>
+          <span style="font-size:13px;font-weight:600;color:#085041;">Fibre content</span>
+        </div>
+        <div style="font-size:12px;color:#666;line-height:1.6;">Fibre slows glucose release. Brown rice has more fibre than white rice. Whole wheat roti has more than white bread. Fibre also feeds good gut bacteria.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon-row">
+          <div class="letter-box" style="background:#EEEDFE;color:#3C3489;">N</div>
+          <span style="font-size:13px;font-weight:600;color:#3C3489;">Nutrient density</span>
+        </div>
+        <div style="font-size:12px;color:#666;line-height:1.6;">Good carbs bring vitamins alongside energy. Sweet potato gives beta-carotene and potassium. White sugar gives nothing — empty calories.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon-row">
+          <div class="letter-box" style="background:#FAEEDA;color:#633806;">P</div>
+          <span style="font-size:13px;font-weight:600;color:#633806;">Processing level</span>
+        </div>
+        <div style="font-size:12px;color:#666;line-height:1.6;">The less processed the better. A whole banana is a good carb. Banana biscuits are a bad carb. Processing removes fibre and adds sugar.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon-row">
+          <div class="letter-box" style="background:#E6F1FB;color:#0C447C;">T</div>
+          <span style="font-size:13px;font-weight:600;color:#0C447C;">Timing context</span>
+        </div>
+        <div style="font-size:12px;color:#666;line-height:1.6;">Even high GI carbs work around training. Banana before workout is excellent — fast glucose hits muscles when they need it most.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: Good carb sources -->
+  <div class="tab-content" id="tab-1">
+    <div class="info-box" style="background:#E1F5EE;border-left:3px solid #1D9E75;color:#085041;">
+      Your existing carb choices are already very good. Brown rice, roti, banana, oats, chola, khajur — all quality sources. This tab adds more options available in Bangladesh to rotate through.
+    </div>
+
+    <div class="section-label">Good carb sources in Bangladesh</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Food</th><th style="width:55px;">GI</th><th style="width:70px;">Cal/100g</th><th>Why it is good</th></tr></thead>
+        <tbody id="good-carb-table"></tbody>
+      </table>
+    </div>
+
+    <div class="section-label">Carbs to avoid in Bangladesh</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:140px;">Food</th><th>Why to avoid</th></tr></thead>
+        <tbody id="bad-carb-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: Protein in Bangladesh -->
+  <div class="tab-content" id="tab-2">
+    <div class="info-box" style="background:#EEEDFE;border-left:3px solid #7F77DD;color:#3C3489;">
+      Bangladesh has excellent protein variety — both animal and plant. Most are affordable and culturally familiar. You do not need expensive supplements to hit 110g daily.
+    </div>
+
+    <div class="section-label">Animal protein — complete proteins</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Food</th><th style="width:60px;">Cal/100g</th><th style="width:70px;">Protein</th><th>Notes</th></tr></thead>
+        <tbody id="animal-protein-table"></tbody>
+      </table>
+    </div>
+
+    <div class="section-label">Plant protein — combine for complete amino acids</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Food</th><th style="width:60px;">Cal/100g</th><th style="width:70px;">Protein</th><th>Notes</th></tr></thead>
+        <tbody id="plant-protein-table"></tbody>
+      </table>
+    </div>
+
+    <div class="section-label">Protein per taka — best budget sources</div>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table>
+        <thead><tr><th>Food</th><th style="width:100px;">Approx cost</th><th style="width:70px;">Protein</th><th style="width:90px;">Value</th></tr></thead>
+        <tbody id="value-table"></tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-box"><div class="stat-num" style="color:#3C3489;">4 eggs</div><div class="stat-label">~28g protein · 48 taka</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#1D9E75;">100g chola</div><div class="stat-label">~20g protein · 20 taka</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#BA7517;">100g dal</div><div class="stat-label">~9g protein · 15 taka</div></div>
+    </div>
+
+    <div class="info-box" style="background:#E1F5EE;border-left:3px solid #1D9E75;color:#085041;margin-bottom:0;">
+      Eggs, chola, dal, and mungfali together give you 70 to 80g protein for under 100 taka. Add one fish or chicken meal and you comfortably exceed your 110g daily target. Bangladesh is actually an excellent country for high protein eating on a tight budget.
+    </div>
+  </div>
+
+  <!-- TAB 3: Oils & Performance -->
+  <div class="tab-content" id="tab-3">
+    <div style="font-size:22px;margin-bottom:4px;">🫒</div>
+    <div style="font-size:18px;font-weight:600;margin-bottom:4px;">Oils & Performance Essentials</div>
+    <div style="font-size:13px;color:#666;margin-bottom:16px;">Fats are not the enemy — the wrong fats are. And what you are missing from food directly limits your training results.</div>
+
+    <div class="info-box" style="background:#EEEDFE;border-left:3px solid #7F77DD;color:#534AB7;">
+      Fat is essential for hormone production, brain function, joint lubrication, and absorbing vitamins A, D, E and K. Without adequate healthy fat, testosterone production drops — the primary driver of your strength gains. The goal is not low fat. The goal is the right fat.
+    </div>
+
+    <!-- Oil comparison -->
+    <div class="section-label">Oils — good vs bad for performance</div>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div style="background:#E1F5EE;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:600;color:#085041;margin-bottom:8px;">✅ Use these oils</div>
+        <div id="good-oils-list"></div>
+      </div>
+      <div style="background:#FAECE7;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:600;color:#712B13;margin-bottom:8px;">❌ Avoid these oils</div>
+        <div id="bad-oils-list"></div>
+      </div>
+    </div>
+
+    <!-- Oil detail table -->
+    <div class="section-label">Oil details — Bangladesh context</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Oil</th><th style="width:70px;">Cal/tbsp</th><th style="width:80px;">Rating</th><th>Why</th></tr></thead>
+        <tbody id="oil-table"></tbody>
+      </table>
+    </div>
+
+    <!-- Omega -->
+    <div class="section-label">Omega-3 vs Omega-6 — the balance that matters</div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;color:#085041;margin-bottom:6px;">🐟 Omega-3 — you need more</div>
+        <div style="font-size:12px;color:#666;line-height:1.6;margin-bottom:8px;">Reduces inflammation from training, speeds recovery, supports joint health, boosts testosterone, improves brain function for study and work.</div>
+        <div style="font-size:11px;font-weight:600;color:#085041;margin-bottom:4px;">Sources in Bangladesh:</div>
+        <div style="font-size:11px;color:#0F6E56;line-height:1.7;">Ilish mach · Rui mach · Sardine · Egg yolk · Mustard oil · Flaxseed</div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;color:#712B13;margin-bottom:6px;">⚠️ Omega-6 — most eat too much</div>
+        <div style="font-size:12px;color:#666;line-height:1.6;margin-bottom:8px;">Necessary in small amounts but excess causes chronic inflammation — directly slowing recovery, increasing soreness, and reducing training adaptation.</div>
+        <div style="font-size:11px;font-weight:600;color:#712B13;margin-bottom:4px;">Excess sources to limit:</div>
+        <div style="font-size:11px;color:#993C1D;line-height:1.7;">Soybean oil · Sunflower oil · Palm oil · Processed snacks · Fried street food</div>
+      </div>
+    </div>
+
+    <!-- Performance essentials -->
+    <div class="section-label">Essential micronutrients for performance training</div>
+    <div class="info-box" style="background:#FAEEDA;border-left:3px solid #BA7517;color:#633806;">
+      Most people fix protein and carbs but ignore micronutrients. These are the hidden limiters of performance — deficiency in any one of them directly reduces strength, recovery, and energy regardless of how good the rest of your diet is.
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;" id="micronutrients-list"></div>
+
+    <!-- Hydration -->
+    <div class="section-label">Hydration for performance</div>
+    <div style="background:#E6F1FB;border-radius:10px;padding:14px;border:1px solid #B5D4F4;margin-bottom:16px;">
+      <div style="font-size:14px;font-weight:600;color:#0C447C;margin-bottom:8px;">💧 Daily water target — 3 to 4 litres</div>
+      <div style="display:flex;flex-direction:column;gap:6px;" id="hydration-list"></div>
+    </div>
+
+    <!-- Pre/Post workout -->
+    <div class="section-label">What to eat around training for maximum performance</div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div style="background:#E1F5EE;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:600;color:#085041;margin-bottom:8px;">⚡ Pre-workout (60-90 min before)</div>
+        <div id="pre-workout-list"></div>
+      </div>
+      <div style="background:#EEEDFE;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:600;color:#3C3489;margin-bottom:8px;">🔧 Post-workout (within 45 min)</div>
+        <div id="post-workout-list"></div>
+      </div>
+    </div>
+
+    <!-- Avoid for performance -->
+    <div class="section-label">Foods that directly hurt performance training</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:160px;">Food</th><th>How it hurts performance</th></tr></thead>
+        <tbody id="anti-perf-table"></tbody>
+      </table>
+    </div>
+
+    <div class="info-box" style="background:#E1F5EE;border-left:3px solid #1D9E75;color:#085041;margin-bottom:0;margin-top:4px;">
+      Your current diet — fish, rice, dal, egg, chola, banana, khajur — already covers most of this. The main gaps are likely vitamin D (get morning sun daily), magnesium (add badam and dark leafy vegetables), and omega-3 (eat ilish or rui at least 3 times per week). Fix these three and your training will noticeably improve within 2 to 3 weeks.
+    </div>
+  </div>
+
+  <!-- TAB 4: Fruits & Vegetables -->
+  <div class="tab-content" id="tab-4">
+    <div style="font-size:22px;margin-bottom:4px;">🍎🥦</div>
+    <div style="font-size:18px;font-weight:600;margin-bottom:4px;">Fruits & Vegetables</div>
+    <div style="font-size:13px;color:#666;margin-bottom:16px;">Bangladesh has exceptional variety — most are cheap, local, and nutritionally dense.</div>
+
+    <div class="info-box" style="background:#E1F5EE;border-left:3px solid #1D9E75;color:#085041;">
+      Fruits and vegetables are non-negotiable for performance. They supply the micronutrients — vitamins, minerals, antioxidants — that protein and carbs cannot. Aim for at least 3 different colours on your plate every day. Colour variety = nutrient variety.
+    </div>
+
+    <div class="section-label">Fruits — calories per 100g</div>
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead><tr><th>Fruit</th><th style="width:70px;">Cal/100g</th><th style="width:50px;">GI</th><th style="width:85px;">Season</th><th>Performance benefit</th></tr></thead>
+        <tbody id="fruits-table"></tbody>
+      </table>
+    </div>
+
+    <div class="section-label">Vegetables — calories per 100g</div>
+    <div class="table-wrap" style="margin-bottom:16px;">
+      <table>
+        <thead><tr><th>Vegetable</th><th style="width:70px;">Cal/100g</th><th style="width:70px;">Type</th><th>Performance benefit</th></tr></thead>
+        <tbody id="veg-table"></tbody>
+      </table>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="stat-box"><div class="stat-num" style="color:#1D9E75;">14 kcal</div><div class="stat-label">Lowest — Lauki</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#EF9F27;">354 kcal</div><div class="stat-label">Highest — Coconut</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#3C3489;">45 items</div><div class="stat-label">Total in this list</div></div>
+    </div>
+
+    <div class="info-box" style="background:#FAEEDA;border-left:3px solid #BA7517;color:#633806;margin-bottom:0;">
+      Eat vegetables freely — almost all are under 35 kcal per 100g. For fruits, prioritise low GI options like guava, lemon, jamrul, and kamranga daily. Treat high GI fruits like watermelon and mango as occasional post-workout fuel.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ─── DATA ───────────────────────────────────────────────
+
+  const giData = [
+    { food: "Chola (chickpeas)", gi: 28, rating: "Excellent", badge: "#E1F5EE", badgeText: "#085041", bar: "#1D9E75" },
+    { food: "Dal (lentils)", gi: 32, rating: "Excellent", badge: "#E1F5EE", badgeText: "#085041", bar: "#1D9E75" },
+    { food: "Brown rice", gi: 50, rating: "Good", badge: "#E1F5EE", badgeText: "#085041", bar: "#1D9E75" },
+    { food: "Banana", gi: 51, rating: "Good", badge: "#E1F5EE", badgeText: "#085041", bar: "#1D9E75" },
+    { food: "Sweet potato", gi: 54, rating: "Good", badge: "#E1F5EE", badgeText: "#085041", bar: "#1D9E75" },
+    { food: "Oats", gi: 55, rating: "Good", badge: "#E1F5EE", badgeText: "#085041", bar: "#1D9E75" },
+    { food: "Whole wheat roti", gi: 62, rating: "Moderate", badge: "#FAEEDA", badgeText: "#633806", bar: "#EF9F27" },
+    { food: "Khajur (dates)", gi: 62, rating: "Moderate", badge: "#FAEEDA", badgeText: "#633806", bar: "#EF9F27" },
+    { food: "White rice", gi: 73, rating: "High", badge: "#FAECE7", badgeText: "#712B13", bar: "#D85A30" },
+    { food: "Potato (boiled)", gi: 78, rating: "High", badge: "#FAECE7", badgeText: "#712B13", bar: "#D85A30" },
+    { food: "White bread", gi: 75, rating: "Avoid", badge: "#FAECE7", badgeText: "#712B13", bar: "#E24B4A" },
+    { food: "Sugar", gi: 65, rating: "Avoid", badge: "#FAECE7", badgeText: "#712B13", bar: "#E24B4A" },
+    { food: "Soft drinks", gi: 90, rating: "Never", badge: "#FAECE7", badgeText: "#712B13", bar: "#E24B4A" },
+  ];
+
+  const goodCarbs = [
+    { food: "Brown rice (lal chal)", gi: 50, cal: "110/100g", why: "Whole grain — fibre intact, digests slowly, steady energy for long training sessions" },
+    { food: "Oats (jau)", gi: 55, cal: "375/100g", why: "Beta-glucan fibre lowers cholesterol, keeps full for hours, excellent morning carb" },
+    { food: "Chola (chickpeas)", gi: 28, cal: "364/100g", why: "Lowest GI on this list — also 20g protein per 100g. Dual purpose food" },
+    { food: "Dal (lentils)", gi: 32, cal: "116/100g", why: "Low GI, high fibre, protein plus carb combination. Bangladeshi superfood" },
+    { food: "Sweet potato (mishti alu)", gi: 54, cal: "86/100g", why: "Beta-carotene, potassium, vitamin C. Significantly better than regular potato" },
+    { food: "Banana (kola)", gi: 51, cal: "89/100g", why: "Fast carb fuel around training. Potassium replaces electrolytes lost in sweat" },
+    { food: "Khajur (dates)", gi: 62, cal: "280/100g", why: "Natural sugar with fibre and minerals. Perfect pre-workout quick fuel" },
+    { food: "Whole wheat roti", gi: 62, cal: "265/100g", why: "Fibre and B vitamins intact unlike maida. Keep to whole wheat only" },
+    { food: "Corn (bhutta)", gi: 52, cal: "86/100g", why: "Available everywhere in Dhaka. Decent fibre and antioxidants. Good snack carb" },
+    { food: "Papaya (peyara)", gi: 59, cal: "43/100g", why: "Digestive enzymes aid protein absorption. Low calorie carb with vitamin C" },
+    { food: "Jackfruit (kathal)", gi: 50, cal: "95/100g", why: "Bangladesh national fruit. Decent fibre and B vitamins. Good seasonal carb" },
+    { food: "Mango (aam)", gi: 60, cal: "60/100g", why: "Seasonal — vitamin A, C, and fibre. Eat in moderation due to sugar content" },
+    { food: "Vegetables (shobji)", gi: 15, cal: "25/100g", why: "Lowest GI of all. Eat freely — lauki, begun, jhinge, shim, kacha papaya all excellent" },
+  ];
+
+  const badCarbs = [
+    { food: "Maida roti", why: "All fibre removed. Spikes blood sugar same as sugar. Common in Bangladeshi street food" },
+    { food: "Excess white rice", why: "High GI in large portions. Combine with dal and vegetables to slow absorption" },
+    { food: "Mishti (sweets)", why: "Pure sugar — rosogolla, sandesh, halwa. Avoid entirely" },
+    { food: "Biscuits and chips", why: "Processed carbs with trans fats. Replace with badam and chola" },
+    { food: "Soft drinks", why: "Highest GI possible. Zero nutrition. Replace with water or lemon water" },
+    { food: "Instant noodles (Maggi)", why: "Processed maida with excess sodium. No nutritional value" },
+  ];
+
+  const animalProtein = [
+    { food: "Murgi (chicken breast)", cal: "165", protein: "31g", note: "Best protein-to-calorie ratio. Cheapest high-protein animal food in Bangladesh", level: "high" },
+    { food: "Goru (beef)", cal: "250", protein: "26g", note: "Complete protein plus natural creatine, iron and zinc for recovery", level: "high" },
+    { food: "Khashi (mutton)", cal: "294", protein: "25g", note: "Good protein but higher saturated fat. Eat occasionally not daily", level: "high" },
+    { food: "Rui mach", cal: "97", protein: "20g", note: "Excellent lean protein. Omega-3 reduces training inflammation. Abundant in Bangladesh", level: "high" },
+    { food: "Ilish (hilsa)", cal: "273", protein: "22g", note: "National fish. Highest omega-3 of Bangladeshi fish. Nutritionally elite", level: "high" },
+    { food: "Pabda mach", cal: "95", protein: "18g", note: "Soft lean fish. Easy to digest. Good regular protein source", level: "med" },
+    { food: "Magur mach (catfish)", cal: "100", protein: "18g", note: "High protein, low fat. Widely available and affordable", level: "med" },
+    { food: "Shing mach", cal: "90", protein: "17g", note: "Freshwater fish. Good lean protein with iron content", level: "med" },
+    { food: "Chingri (shrimp)", cal: "85", protein: "18g", note: "Very lean, high protein. One of the best protein-to-calorie ratios in seafood", level: "med" },
+    { food: "Golda chingri (prawn)", cal: "90", protein: "19g", note: "Bangladesh exports these — locally abundant and nutritious", level: "med" },
+    { food: "Tilapia", cal: "96", protein: "20g", note: "Farmed widely in Bangladesh. Cheap and consistently available", level: "high" },
+    { food: "Egg (dim)", cal: "155", protein: "13g", note: "Most complete protein food that exists. All 9 essential amino acids. Include yolk always", level: "high" },
+    { food: "Yogurt (doi)", cal: "60", protein: "10g", note: "Protein plus probiotics for gut health. Directly affects protein absorption", level: "med" },
+    { food: "Milk (dudh)", cal: "60", protein: "3g", note: "Moderate protein, good calcium. Better as supplement to other sources", level: "low" },
+  ];
+
+  const plantProtein = [
+    { food: "Chola (chickpea)", cal: "364", protein: "20g", note: "Best plant protein in Bangladesh. Also low GI carb. Eat daily", level: "high" },
+    { food: "Mungfali (peanuts)", cal: "567", protein: "26g", note: "Cheapest nut protein in Bangladesh. Raw or boiled only — not fried", level: "high" },
+    { food: "Soybean", cal: "446", protein: "36g", note: "Highest plant protein available. Complete protein with all essential amino acids", level: "high" },
+    { food: "Badam (almonds)", cal: "580", protein: "21g", note: "Protein plus healthy fat plus magnesium. Keep to 30g portion — calorie dense", level: "high" },
+    { food: "Kala chana (black chickpea)", cal: "378", protein: "19g", note: "Slightly more iron than regular chola. Common in Bangladeshi markets", level: "high" },
+    { food: "Masur dal (red lentil)", cal: "116", protein: "9g", note: "Most common dal in Bangladesh. Cheap, fast to cook, good protein", level: "med" },
+    { food: "Motor dal (yellow split pea)", cal: "118", protein: "8g", note: "Available across Bangladesh. Good fibre and protein combination", level: "med" },
+    { food: "Mung dal (green lentil)", cal: "105", protein: "7g", note: "Easiest to digest of all lentils. Good when stomach is sensitive", level: "med" },
+    { food: "Kaju (cashew)", cal: "553", protein: "18g", note: "Good protein but expensive. Lower fat than almonds", level: "med" },
+    { food: "Tofu", cal: "76", protein: "8g", note: "Available in Dhaka supermarkets. Good plant protein becoming more common", level: "med" },
+    { food: "Mushroom", cal: "22", protein: "3g", note: "Low protein but contains all essential amino acids proportionally", level: "low" },
+  ];
+
+  const valueData = [
+    { food: "Egg", cost: "~12tk each", protein: "7g each", rating: "Best value", color: "#E1F5EE", textColor: "#085041" },
+    { food: "Mungfali (peanuts)", cost: "~20tk/100g", protein: "26g", rating: "Best value", color: "#E1F5EE", textColor: "#085041" },
+    { food: "Masur dal", cost: "~15tk/100g", protein: "9g", rating: "Excellent", color: "#E1F5EE", textColor: "#085041" },
+    { food: "Chola", cost: "~20tk/100g", protein: "20g", rating: "Excellent", color: "#E1F5EE", textColor: "#085041" },
+    { food: "Rui/tilapia mach", cost: "~80tk/250g", protein: "50g", rating: "Good", color: "#FAEEDA", textColor: "#633806" },
+    { food: "Murgi (chicken)", cost: "~120tk/250g", protein: "50g+", rating: "Good", color: "#FAEEDA", textColor: "#633806" },
+    { food: "Badam (almonds)", cost: "~80tk/100g", protein: "21g", rating: "Moderate", color: "#FAEEDA", textColor: "#633806" },
+    { food: "Goru (beef)", cost: "~150tk/250g", protein: "50g", rating: "Moderate", color: "#FAEEDA", textColor: "#633806" },
+  ];
+
+  const goodOils = [
+    { name: "Mustard oil (sorsher tel)", note: "Primary cooking oil in Bangladesh. High omega-3, natural ALA content. Best for everyday cooking." },
+    { name: "Coconut oil (narikel tel)", note: "Medium-chain triglycerides — fast fuel for brain and muscle. Good for high-heat cooking." },
+    { name: "Ghee (clarified butter)", note: "Traditional fat — butyrate supports gut lining. Use in moderation, high in saturated fat." },
+    { name: "Olive oil (extra virgin)", note: "Anti-inflammatory. Rich in oleic acid. Use cold on salad — loses benefit at high heat." },
+  ];
+
+  const badOils = [
+    { name: "Soybean oil (refined)", note: "Extremely high omega-6. Promotes inflammation when used in excess. Most common cheap oil in BD." },
+    { name: "Palm oil", note: "High saturated fat, raises LDL cholesterol. Common in processed food and street food." },
+    { name: "Vanaspati / dalda", note: "Partially hydrogenated trans fat. Directly damages arteries. Zero health benefit." },
+    { name: "Reused frying oil", note: "Oxidised fat becomes toxic on reheating. Produces free radicals that damage muscle tissue." },
+  ];
+
+  const oilTable = [
+    { oil: "Mustard oil", cal: "124", rating: "Best", bg: "#E1F5EE", color: "#085041", why: "High ALA omega-3, antimicrobial, traditional BD oil — use daily for cooking" },
+    { oil: "Ghee", cal: "112", rating: "Good", bg: "#E1F5EE", color: "#085041", why: "Gut health, fat-soluble vitamins, natural saturated fat — use 1-2 tsp daily" },
+    { oil: "Coconut oil", cal: "117", rating: "Good", bg: "#E1F5EE", color: "#085041", why: "MCTs for energy, stable at high heat — use occasionally" },
+    { oil: "Olive oil", cal: "119", rating: "Good", bg: "#E1F5EE", color: "#085041", why: "Anti-inflammatory oleic acid — use cold, not for cooking" },
+    { oil: "Soybean oil", cal: "120", rating: "Limit", bg: "#FAEEDA", color: "#633806", why: "Too much omega-6, promotes inflammation — limit to minimal amounts" },
+    { oil: "Palm oil", cal: "120", rating: "Avoid", bg: "#FAECE7", color: "#712B13", why: "High saturated fat, raises bad cholesterol — avoid" },
+    { oil: "Vanaspati", cal: "900", rating: "Never", bg: "#FAECE7", color: "#712B13", why: "Trans fat — directly harmful to cardiovascular and muscle health" },
+  ];
+
+  const micronutrients = [
+    { name: "Zinc", icon: "⚡", color: "#3C3489", bg: "#EEEDFE", what: "Controls testosterone production. Every strength adaptation depends on it. Deficiency directly reduces muscle gain.", sources: "Beef, seafood, egg, pumpkin seeds, chola", daily: "11mg/day", sign: "Poor recovery, low energy, slow gains" },
+    { name: "Magnesium", icon: "💪", color: "#085041", bg: "#E1F5EE", what: "Involved in 300+ enzymatic reactions. Controls muscle contraction, relaxation, and sleep quality. Most athletes are deficient.", sources: "Badam, mungfali, dark leafy veg, banana, dal", daily: "400mg/day", sign: "Muscle cramps, poor sleep, fatigue" },
+    { name: "Iron", icon: "🩸", color: "#712B13", bg: "#FAECE7", what: "Carries oxygen to muscle during training. Low iron = low endurance = early fatigue regardless of fitness level.", sources: "Beef, ilish, kala chana, masur dal, spinach", daily: "8mg/day", sign: "Breathlessness during training, chronic tiredness" },
+    { name: "Vitamin D", icon: "☀️", color: "#BA7517", bg: "#FAEEDA", what: "Directly regulates testosterone levels. Deficiency reduces strength output by measurable amounts. Bangladesh has sun — use it.", sources: "Morning sunlight (primary), egg yolk, ilish, fortified milk", daily: "600 IU/day", sign: "Weak bones, fatigue, low mood, poor recovery" },
+    { name: "Potassium", icon: "🍌", color: "#633806", bg: "#FAEEDA", what: "Electrolyte lost in sweat during training. Low potassium causes muscle cramps and reduced power output.", sources: "Banana, sweet potato, coconut water, dal, vegetables", daily: "3500mg/day", sign: "Muscle cramps, weakness during training" },
+    { name: "Vitamin C", icon: "🍊", color: "#0C447C", bg: "#E6F1FB", what: "Required for collagen synthesis — tendons and joints. Speeds tissue repair after training. Strong antioxidant.", sources: "Guava (peyara), lemon, papaya, amla, tomato", daily: "90mg/day", sign: "Slow wound healing, joint pain, frequent illness" },
+    { name: "B Vitamins (B6, B12)", icon: "🧠", color: "#27500A", bg: "#EAF3DE", what: "Energy metabolism from carbs and protein. B12 deficiency causes fatigue and poor concentration — common in plant-heavy diets.", sources: "Egg, fish, beef, fortified cereals, dal (B6 only)", daily: "B12: 2.4mcg · B6: 1.3mg", sign: "Fatigue, brain fog, tingling in limbs" },
+  ];
+
+  const hydrationRows = [
+    { time: "Morning", text: "500ml immediately on waking — before anything else. Restores overnight loss." },
+    { time: "Pre-workout", text: "500ml 60 minutes before training. Being even 2% dehydrated reduces strength by 10%." },
+    { time: "During", text: "250ml every 15-20 minutes during training. More in heat and humidity (Bangladesh context)." },
+    { time: "Post-workout", text: "500ml within 30 minutes. Add a pinch of salt and lemon if sweating heavily." },
+    { time: "With meals", text: "Drink between meals, not during — large amounts of water with food dilutes digestive enzymes." },
+  ];
+
+  const preWorkout = [
+    { item: "Banana + 2 dates", note: "Fast carb fuel — 30-45 min before" },
+    { item: "Oats + milk", note: "Slow + fast carb combination" },
+    { item: "Brown rice + egg", note: "Full meal 90 min before" },
+    { item: "Chola + roti", note: "Sustained energy for long sessions" },
+  ];
+
+  const postWorkout = [
+    { item: "3-4 eggs + rice", note: "Protein + carb within 45 min" },
+    { item: "Chicken + roti", note: "Lean protein + carb to rebuild" },
+    { item: "Doi (yogurt) + banana", note: "Fast protein + carb if short on time" },
+    { item: "Dal + rice + fish", note: "Full recovery meal — best option" },
+  ];
+
+  const antiPerf = [
+    { food: "Alcohol", how: "Suppresses testosterone for up to 24 hours. Disrupts sleep architecture. Directly reverses training adaptation." },
+    { food: "Excess sugar / mishti", how: "Spikes insulin, promotes fat storage, causes energy crash mid-training. Creates inflammatory environment." },
+    { food: "Fried street food daily", how: "Oxidised reused oil creates free radicals. Disrupts gut bacteria. Slows recovery and increases inflammation." },
+    { food: "Soft drinks", how: "Phosphoric acid reduces calcium and bone density over time. Sugar spike before training causes early crash." },
+    { food: "Processed instant food", how: "High sodium causes water retention, raises blood pressure, blunts training performance." },
+    { food: "Eating too close to training", how: "Blood diverted to digestion instead of muscles. Train 2-3 hours after a main meal for peak performance." },
+  ];
+
+  const fruits = [
+    { name: "Banana (kola)", cal: 89, gi: 51, note: "Best pre-workout fruit — potassium and natural sugar", season: "Year-round" },
+    { name: "Mango (aam)", cal: 60, gi: 60, note: "Vitamin A, C, fibre — eat in season, limit quantity", season: "Summer" },
+    { name: "Papaya (pepe)", cal: 43, gi: 59, note: "Digestive enzymes aid protein absorption, low calorie", season: "Year-round" },
+    { name: "Guava (peyara)", cal: 68, gi: 31, note: "Highest vitamin C of common BD fruits — beats orange", season: "Winter" },
+    { name: "Jackfruit (kathal)", cal: 95, gi: 50, note: "National fruit, decent fibre and B vitamins", season: "Summer" },
+    { name: "Watermelon (tormuj)", cal: 30, gi: 72, note: "92% water — excellent post-workout hydration fruit", season: "Summer" },
+    { name: "Pineapple (anaros)", cal: 50, gi: 59, note: "Bromelain enzyme reduces training inflammation", season: "Summer" },
+    { name: "Lemon (lebu)", cal: 29, gi: 20, note: "Vitamin C, alkalising — excellent in water all day", season: "Year-round" },
+    { name: "Orange (komola)", cal: 47, gi: 43, note: "Vitamin C, folate, natural electrolytes", season: "Winter" },
+    { name: "Khajur (dates)", cal: 280, gi: 62, note: "High calorie — pre-workout energy, iron and magnesium", season: "Year-round" },
+    { name: "Coconut (narikel)", cal: 354, gi: 45, note: "Healthy MCT fat — coconut water is natural electrolyte", season: "Year-round" },
+    { name: "Litchi (lichu)", cal: 66, gi: 57, note: "Vitamin C and antioxidants — eat in moderation", season: "Summer" },
+    { name: "Amra (hog plum)", cal: 66, gi: 35, note: "High vitamin C, iron, locally abundant in BD", season: "Summer" },
+    { name: "Jamrul (rose apple)", cal: 25, gi: 30, note: "Very low calorie, hydrating, good fibre content", season: "Summer" },
+    { name: "Kamranga (starfruit)", cal: 31, gi: 25, note: "Low calorie, vitamin C, antioxidants", season: "Year-round" },
+    { name: "Bel (wood apple)", cal: 137, gi: 40, note: "Digestive health, calcium — traditional BD fruit", season: "Summer" },
+    { name: "Jambura (pomelo)", cal: 38, gi: 25, note: "Low GI, vitamin C, good for blood sugar control", season: "Winter" },
+    { name: "Strawberry", cal: 32, gi: 40, note: "High vitamin C, low calorie — available in winter", season: "Winter" },
+    { name: "Apple", cal: 52, gi: 36, note: "Quercetin reduces inflammation, widely available", season: "Year-round" },
+    { name: "Grapes (angur)", cal: 69, gi: 53, note: "Resveratrol antioxidant — eat in moderation", season: "Year-round" },
+  ];
+
+  const vegetables = [
+    { name: "Spinach (palang shak)", cal: 23, note: "Iron, magnesium, vitamin K — cook with oil to absorb fat-soluble vitamins", type: "Leafy" },
+    { name: "Lal shak (red amaranth)", cal: 19, note: "High iron and calcium — most common leafy green in BD, eat freely", type: "Leafy" },
+    { name: "Pui shak", cal: 19, note: "Vitamin A, iron, calcium — traditional BD leafy green", type: "Leafy" },
+    { name: "Methi (fenugreek leaves)", cal: 49, note: "Lowers blood sugar, boosts testosterone, anti-inflammatory", type: "Leafy" },
+    { name: "Dhania (coriander)", cal: 23, note: "Digestive aid, detoxifying — use as garnish freely", type: "Leafy" },
+    { name: "Begun (brinjal)", cal: 25, note: "Antioxidants, fibre, very low calorie — common in BD", type: "Vegetable" },
+    { name: "Lauki (bottle gourd)", cal: 14, note: "Lowest calorie vegetable. 96% water. Kidney and liver support", type: "Vegetable" },
+    { name: "Jhinge (ridge gourd)", cal: 20, note: "Digestive health, vitamin C — excellent daily vegetable", type: "Vegetable" },
+    { name: "Korola (bitter gourd)", cal: 17, note: "Lowers blood sugar significantly — powerful for metabolic health", type: "Vegetable" },
+    { name: "Dheros (okra)", cal: 33, note: "Fibre for gut health, magnesium, vitamin K — very common in BD", type: "Vegetable" },
+    { name: "Shim (flat beans)", cal: 31, note: "Protein and fibre combination, iron — winter vegetable in BD", type: "Vegetable" },
+    { name: "Potol (pointed gourd)", cal: 20, note: "Digestive aid, anti-inflammatory, vitamin A and C", type: "Vegetable" },
+    { name: "Tomato", cal: 18, note: "Lycopene antioxidant, vitamin C — cardiovascular health", type: "Vegetable" },
+    { name: "Gajar (carrot)", cal: 41, note: "Beta-carotene for eye and immune health, good fibre", type: "Vegetable" },
+    { name: "Phulkopi (cauliflower)", cal: 25, note: "Vitamin C, B6, folate — anti-inflammatory and good fibre", type: "Vegetable" },
+    { name: "Badhakopi (cabbage)", cal: 25, note: "Vitamin K, C, digestive support — cheap and widely available", type: "Vegetable" },
+    { name: "Capsicum (mishti morich)", cal: 31, note: "Highest vitamin C of all vegetables — more than orange", type: "Vegetable" },
+    { name: "Kacha papaya (green papaya)", cal: 32, note: "Digestive enzymes, anti-inflammatory — eaten as vegetable in BD", type: "Vegetable" },
+    { name: "Shalgom (turnip)", cal: 28, note: "Low calorie, fibre, vitamin C — winter root vegetable", type: "Vegetable" },
+    { name: "Mushroom", cal: 22, note: "All essential amino acids, vitamin D, immunity boost", type: "Vegetable" },
+    { name: "Onion (piyaj)", cal: 40, note: "Quercetin reduces inflammation and supports testosterone", type: "Vegetable" },
+    { name: "Garlic (roshun)", cal: 149, note: "Allicin lowers blood pressure, boosts immunity — use daily in cooking", type: "Vegetable" },
+    { name: "Ginger (ada)", cal: 80, note: "Gingerol reduces muscle soreness after training — proven in studies", type: "Vegetable" },
+    { name: "Kumra (pumpkin)", cal: 26, note: "Beta-carotene, potassium — seeds are high in zinc", type: "Vegetable" },
+    { name: "Kachu (taro root)", cal: 112, note: "High fibre, potassium, resistant starch — filling low GI carb", type: "Vegetable" },
+  ];
+
+  // ─── RENDER FUNCTIONS ────────────────────────────────────
+
+  function badge(bg, color, text) {
+    return `<span class="badge" style="--bg:${bg};--color:${color};">${text}</span>`;
+  }
+
+  function proteinBadge(level, protein) {
+    const map = { high: ["#E1F5EE","#085041"], med: ["#FAEEDA","#633806"], low: ["#F1EFE8","#444441"] };
+    return badge(map[level][0], map[level][1], protein);
+  }
+
+  // GI table
+  const giTbody = document.getElementById('gi-table');
+  giData.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;">${r.food}</td>
+      <td>${r.gi}</td>
+      <td>${badge(r.badge, r.badgeText, r.rating)}</td>
+      <td><div style="height:6px;background:#eee;border-radius:3px;"><div style="height:100%;width:${r.gi}%;background:${r.bar};border-radius:3px;"></div></div></td>`;
+    giTbody.appendChild(tr);
+  });
+
+  // Good carbs table
+  const gcTbody = document.getElementById('good-carb-table');
+  goodCarbs.forEach(r => {
+    const tr = document.createElement('tr');
+    const giBg = r.gi <= 55 ? "#E1F5EE" : "#FAEEDA";
+    const giColor = r.gi <= 55 ? "#085041" : "#633806";
+    tr.innerHTML = `<td style="font-weight:500;">${r.food}</td>
+      <td>${badge(giBg, giColor, r.gi)}</td>
+      <td style="color:#666;">${r.cal}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.why}</td>`;
+    gcTbody.appendChild(tr);
+  });
+
+  // Bad carbs table
+  const bcTbody = document.getElementById('bad-carb-table');
+  badCarbs.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;color:#712B13;">${r.food}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.why}</td>`;
+    bcTbody.appendChild(tr);
+  });
+
+  // Animal protein table
+  const apTbody = document.getElementById('animal-protein-table');
+  animalProtein.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;">${r.food}</td>
+      <td style="color:#666;">${r.cal}</td>
+      <td>${proteinBadge(r.level, r.protein)}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.note}</td>`;
+    apTbody.appendChild(tr);
+  });
+
+  // Plant protein table
+  const ppTbody = document.getElementById('plant-protein-table');
+  plantProtein.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;">${r.food}</td>
+      <td style="color:#666;">${r.cal}</td>
+      <td>${proteinBadge(r.level, r.protein)}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.note}</td>`;
+    ppTbody.appendChild(tr);
+  });
+
+  // Value table
+  const valTbody = document.getElementById('value-table');
+  valueData.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;">${r.food}</td>
+      <td style="color:#666;">${r.cost}</td>
+      <td style="color:#666;">${r.protein}</td>
+      <td>${badge(r.color, r.textColor, r.rating)}</td>`;
+    valTbody.appendChild(tr);
+  });
+
+  // Good oils list
+  const goodOilsEl = document.getElementById('good-oils-list');
+  goodOils.forEach(o => {
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:5px 0;border-bottom:0.5px solid #9FE1CB;';
+    div.innerHTML = `<div style="font-size:12px;font-weight:600;color:#085041;">${o.name}</div>
+      <div style="font-size:11px;color:#0F6E56;line-height:1.5;margin-top:2px;">${o.note}</div>`;
+    goodOilsEl.appendChild(div);
+  });
+
+  // Bad oils list
+  const badOilsEl = document.getElementById('bad-oils-list');
+  badOils.forEach(o => {
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:5px 0;border-bottom:0.5px solid #F5C4B3;';
+    div.innerHTML = `<div style="font-size:12px;font-weight:600;color:#712B13;">${o.name}</div>
+      <div style="font-size:11px;color:#993C1D;line-height:1.5;margin-top:2px;">${o.note}</div>`;
+    badOilsEl.appendChild(div);
+  });
+
+  // Oil table
+  const oilTbody = document.getElementById('oil-table');
+  oilTable.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;">${r.oil}</td>
+      <td style="color:#666;">${r.cal}</td>
+      <td>${badge(r.bg, r.color, r.rating)}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.why}</td>`;
+    oilTbody.appendChild(tr);
+  });
+
+  // Micronutrients
+  const microEl = document.getElementById('micronutrients-list');
+  micronutrients.forEach(m => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:#fff;border:1px solid #eee;border-radius:10px;padding:12px;';
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:28px;height:28px;border-radius:6px;background:${m.bg};color:${m.color};display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">${m.icon}</div>
+          <span style="font-size:13px;font-weight:600;color:${m.color};">${m.name}</span>
+        </div>
+        <span class="badge" style="--bg:${m.bg};--color:${m.color};">${m.daily}</span>
+      </div>
+      <div style="font-size:12px;color:#444;line-height:1.6;margin-bottom:6px;">${m.what}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:11px;color:#999;">Sources: <span style="color:#555;">${m.sources}</span></span>
+      </div>
+      <div style="font-size:11px;color:#999;margin-top:4px;">Deficiency signs: <span style="color:#D85A30;">${m.sign}</span></div>`;
+    microEl.appendChild(div);
+  });
+
+  // Hydration
+  const hydEl = document.getElementById('hydration-list');
+  hydrationRows.forEach((h, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = `display:flex;gap:10px;padding:6px 0;${i < hydrationRows.length - 1 ? 'border-bottom:0.5px solid #B5D4F4;' : ''}`;
+    div.innerHTML = `<span style="font-size:12px;font-weight:600;color:#0C447C;min-width:80px;">${h.time}</span>
+      <span style="font-size:12px;color:#1A5276;line-height:1.6;">${h.text}</span>`;
+    hydEl.appendChild(div);
+  });
+
+  // Pre-workout
+  const preEl = document.getElementById('pre-workout-list');
+  preWorkout.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = `padding:5px 0;${i < preWorkout.length - 1 ? 'border-bottom:0.5px solid #9FE1CB;' : ''}`;
+    div.innerHTML = `<div style="font-size:12px;font-weight:600;color:#085041;">${p.item}</div>
+      <div style="font-size:11px;color:#0F6E56;margin-top:1px;">${p.note}</div>`;
+    preEl.appendChild(div);
+  });
+
+  // Post-workout
+  const postEl = document.getElementById('post-workout-list');
+  postWorkout.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = `padding:5px 0;${i < postWorkout.length - 1 ? 'border-bottom:0.5px solid #CECBF6;' : ''}`;
+    div.innerHTML = `<div style="font-size:12px;font-weight:600;color:#3C3489;">${p.item}</div>
+      <div style="font-size:11px;color:#534AB7;margin-top:1px;">${p.note}</div>`;
+    postEl.appendChild(div);
+  });
+
+  // Anti-performance table
+  const aperfTbody = document.getElementById('anti-perf-table');
+  antiPerf.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:500;color:#712B13;">${r.food}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.how}</td>`;
+    aperfTbody.appendChild(tr);
+  });
+
+  // Fruits table
+  const fruitsTbody = document.getElementById('fruits-table');
+  fruits.forEach(r => {
+    const tr = document.createElement('tr');
+    const giBg = r.gi <= 50 ? "#E1F5EE" : r.gi <= 65 ? "#FAEEDA" : "#FAECE7";
+    const giColor = r.gi <= 50 ? "#085041" : r.gi <= 65 ? "#633806" : "#712B13";
+    const seasonBg = r.season === "Year-round" ? "#EEEDFE" : r.season === "Summer" ? "#FAEEDA" : "#E6F1FB";
+    const seasonColor = r.season === "Year-round" ? "#3C3489" : r.season === "Summer" ? "#633806" : "#0C447C";
+    tr.innerHTML = `<td style="font-weight:500;">${r.name}</td>
+      <td><span style="font-weight:600;color:#085041;">${r.cal}</span></td>
+      <td>${badge(giBg, giColor, r.gi)}</td>
+      <td>${badge(seasonBg, seasonColor, r.season)}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.note}</td>`;
+    fruitsTbody.appendChild(tr);
+  });
+
+  // Vegetables table
+  const vegTbody = document.getElementById('veg-table');
+  vegetables.forEach(r => {
+    const tr = document.createElement('tr');
+    const typeBg = r.type === "Leafy" ? "#E1F5EE" : "#EEEDFE";
+    const typeColor = r.type === "Leafy" ? "#085041" : "#3C3489";
+    tr.innerHTML = `<td style="font-weight:500;">${r.name}</td>
+      <td><span style="font-weight:600;color:#085041;">${r.cal}</span></td>
+      <td>${badge(typeBg, typeColor, r.type)}</td>
+      <td style="color:#666;font-size:11px;line-height:1.5;">${r.note}</td>`;
+    vegTbody.appendChild(tr);
+  });
+
+  // ─── TAB SWITCHING ───────────────────────────────────────
+  function switchTab(index) {
+    document.querySelectorAll('.tab-content').forEach((el, i) => el.classList.toggle('active', i === index));
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+  }
+</script>
+</body>
+</html>
